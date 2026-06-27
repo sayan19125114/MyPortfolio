@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Developer — Intelligent Systems That Scale</title>
+    <meta name="description"
+        content="AI Developer specializing in Automation, Scalable Backend Architecture, and Stealth Data Extraction. Building intelligent systems that turn complexity into efficiency." />
+    <meta name="keywords"
+        content="AI Developer, Machine Learning, Automation, Backend Systems, Data Extraction, NLP, Python" />
+    <meta name="author" content="AI Developer" />
+    <meta property="og:title" content="AI Developer — Intelligent Systems That Scale" />
+    <meta property="og:description"
+        content="Building automation pipelines, scalable backend systems, and data extraction engines." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        surface: { light: '#ffffff', dark: '#020617' },
+                        card: { light: '#f8fafc', dark: '#0f172a' },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 3px;
+        }
+
+        /* Neural Network Canvas */
+        #neural-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        /* Typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.1em;
+            background: #06b6d4;
+            margin-left: 4px;
+            animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+
+        /* Glow effects */
+        .glow-cyan {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.15), 0 0 60px rgba(6, 182, 212, 0.05);
+        }
+
+        .glow-cyan-strong {
+            box-shadow: 0 0 40px rgba(6, 182, 212, 0.3), 0 0 80px rgba(6, 182, 212, 0.1);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.5), 0 0 40px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(to right, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-text-hero {
+            background: linear-gradient(135deg, #ffffff 0%, #06b6d4 50%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Project card expand */
+        .project-card .project-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .project-card:hover .project-details,
+        .project-card.expanded .project-details {
+            max-height: 600px;
+            opacity: 1;
+        }
+
+        .project-card .expand-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .expand-icon,
+        .project-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Skill bar animation */
+        .skill-bar-fill {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .skill-bar-fill.animated {
+            width: var(--fill-width);
+        }
+
+        /* Workflow connector */
+        .workflow-connector {
+            position: relative;
+        }
+
+        .workflow-connector::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -1.5rem;
+            width: 3rem;
+            height: 2px;
+            background: linear-gradient(to right, #06b6d4, #a855f7);
+        }
+
+        @media (max-width: 768px) {
+            .workflow-connector::after {
+                display: none;
+            }
+        }
+
+        /* Pulse ring */
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(6, 182, 212, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(6, 182, 212, 0);
+            }
+        }
+
+        /* Floating animation */
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        /* Nav blur */
+        .nav-blur {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Light mode overrides */
+        html:not(.dark) .nav-blur {
+            background: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        html:not(.dark) #neural-canvas {
+            opacity: 0.15;
+        }
+
+        /* Metric counter */
+        .metric-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+
+        /* Toast */
+        .toast {
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Code rain background for light mode */
+        html:not(.dark) .hero-glow {
+            opacity: 0.08 !important;
+        }
+    </style>
+</head>
+
+<body class="dark:bg-surface-dark bg-surface-light dark:text-white text-slate-900 transition-colors duration-500">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 nav-blur dark:bg-slate-950/70 bg-white/70 border-b dark:border-white/5 border-slate-200/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#hero" class="flex items-center gap-2.5 group">
+                <div
+                    class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm group-hover:scale-110 transition-transform duration-300">
+                    AI</div>
+                <span class="font-semibold text-sm tracking-tight hidden sm:block">dev<span
+                        class="gradient-text">.portfolio</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#about"
+                    class="px-3 py-2 text-sm font-medium dark:text-slate-400 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/5">About</a>
+                <a href="#skills"
+                    class="px-3 py-2 text-sm font-medium dark:text-slate-400 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/5">Skills</a>
+                <a href="#projects"
+                    class="px-3 py-2 text-sm font-medium dark:text-slate-400 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/5">Projects</a>
+                <a href="#approach"
+                    class="px-3 py-2 text-sm font-medium dark:text-slate-400 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/5">Approach</a>
+                <a href="#contact"
+                    class="px-3 py-2 text-sm font-medium dark:text-slate-400 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 transition-colors rounded-lg hover:bg-cyan-500/5">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle"
+                    class="w-9 h-9 rounded-lg dark:bg-white/5 bg-slate-100 flex items-center justify-center dark:text-slate-400 text-slate-600 hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-cyan-500/10 transition-all duration-200"
+                    aria-label="Toggle theme">
+                    <i data-lucide="moon" class="w-4 h-4 dark:block hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 dark:hidden block"></i>
+                </button>
+                <a href="#contact"
+                    class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-cyan-500/20">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i> Hire Me
+                </a>
+                <button id="mobile-menu-btn"
+                    class="md:hidden w-9 h-9 rounded-lg dark:bg-white/5 bg-slate-100 flex items-center justify-center dark:text-slate-400 text-slate-600"
+                    aria-label="Menu">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="mobile-menu fixed inset-y-0 right-0 z-50 w-72 dark:bg-slate-900/95 bg-white/95 nav-blur p-6 flex flex-col gap-2 md:hidden">
+        <button id="mobile-menu-close"
+            class="self-end w-9 h-9 rounded-lg dark:bg-white/5 bg-slate-100 flex items-center justify-center dark:text-slate-400 text-slate-600 mb-4"><i
+                data-lucide="x" class="w-4 h-4"></i></button>
+        <a href="#about"
+            class="mobile-link px-4 py-3 rounded-lg text-sm font-medium dark:text-slate-300 text-slate-700 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">About</a>
+        <a href="#skills"
+            class="mobile-link px-4 py-3 rounded-lg text-sm font-medium dark:text-slate-300 text-slate-700 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Skills</a>
+        <a href="#projects"
+            class="mobile-link px-4 py-3 rounded-lg text-sm font-medium dark:text-slate-300 text-slate-700 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Projects</a>
+        <a href="#approach"
+            class="mobile-link px-4 py-3 rounded-lg text-sm font-medium dark:text-slate-300 text-slate-700 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Approach</a>
+        <a href="#contact"
+            class="mobile-link px-4 py-3 rounded-lg text-sm font-medium dark:text-slate-300 text-slate-700 hover:bg-cyan-500/10 hover:text-cyan-500 transition-colors">Contact</a>
+        <div class="mt-auto flex flex-col gap-3">
+            <a href="#"
+                class="flex items-center justify-center gap-2 px-4 py-3 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg transition-all"><i
+                    data-lucide="download" class="w-4 h-4"></i> Resume</a>
+        </div>
+    </div>
+    <div id="mobile-overlay" class="fixed inset-0 z-40 bg-black/50 hidden md:hidden"></div>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <canvas id="neural-canvas"></canvas>
+        <!-- Glow orbs -->
+        <div
+            class="hero-glow absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none">
+        </div>
+        <div
+            class="hero-glow absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center pt-20 pb-32">
+            <div
+                class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full dark:bg-white/5 bg-slate-100 border dark:border-white/10 border-slate-200 text-xs font-medium dark:text-cyan-400 text-cyan-600 mb-8 uppercase tracking-widest">
+                <span class="w-2 h-2 rounded-full bg-cyan-500 pulse-ring"></span>
+                Available for Opportunities
+            </div>
+
+            <h1 class="reveal text-4xl sm:text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05] mb-6"
+                style="transition-delay:0.1s">
+                <span class="dark:text-white text-slate-900">AI Developer</span><br />
+                <span class="gradient-text-hero">Building Intelligent Systems</span><br />
+                <span class="dark:text-white text-slate-900">That Scale</span>
+            </h1>
+
+            <p class="reveal text-base sm:text-lg md:text-xl dark:text-slate-400 text-slate-600 max-w-2xl mx-auto mb-4 leading-relaxed"
+                style="transition-delay:0.2s">
+                I design automation pipelines, scalable backend systems, and data extraction engines that turn
+                complexity into efficiency.
+            </p>
+
+            <div class="reveal h-7 mb-10" style="transition-delay:0.3s">
+                <span class="text-sm dark:text-slate-500 text-slate-500">Specializing in: </span>
+                <span id="typing-text" class="text-sm font-medium text-cyan-500"></span>
+                <span class="typing-cursor"></span>
+            </div>
+
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4"
+                style="transition-delay:0.4s">
+                <a href="#projects"
+                    class="group inline-flex items-center gap-2 px-8 py-3.5 bg-cyan-500 hover:bg-cyan-600 text-white font-medium rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-0.5">
+                    View Projects
+                    <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform"></i>
+                </a>
+                <a href="#contact"
+                    class="group inline-flex items-center gap-2 px-8 py-3.5 dark:bg-white/5 bg-slate-100 dark:border-white/10 border-slate-200 border dark:text-white text-slate-900 font-medium rounded-xl transition-all duration-300 hover:bg-cyan-500/10 hover:border-cyan-500/30 hover:-translate-y-0.5">
+                    Contact Me
+                    <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="reveal absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 dark:text-slate-500 text-slate-400"
+                style="transition-delay:0.6s">
+                <span class="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+                <div
+                    class="w-5 h-8 rounded-full border-2 dark:border-slate-600 border-slate-300 flex justify-center pt-1.5">
+                    <div class="w-1 h-2 rounded-full bg-cyan-500 animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ==================== -->
+    <section id="about" class="relative py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Left: Image / Avatar -->
+                <div class="reveal-left flex justify-center lg:justify-end">
+                    <div class="relative">
+                        <div class="w-72 h-72 sm:w-80 sm:h-80 rounded-3xl overflow-hidden glow-cyan float">
+                            <img src="https://picsum.photos/seed/ai-developer-avatar/400/400.jpg"
+                                alt="AI Developer Avatar" class="w-full h-full object-cover" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-cyan-500/20 to-transparent"></div>
+                        </div>
+                        <!-- Floating badges -->
+                        <div class="absolute -top-4 -right-4 px-3 py-2 rounded-xl dark:bg-slate-800/90 bg-white/90 border dark:border-white/10 border-slate-200 shadow-lg backdrop-blur-sm float"
+                            style="animation-delay:0.5s">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center"><i
+                                        data-lucide="brain" class="w-4 h-4 text-cyan-500"></i></div>
+                                <div>
+                                    <p class="text-[10px] dark:text-slate-400 text-slate-500">Focus</p>
+                                    <p class="text-xs font-semibold">AI / ML</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 px-3 py-2 rounded-xl dark:bg-slate-800/90 bg-white/90 border dark:border-white/10 border-slate-200 shadow-lg backdrop-blur-sm float"
+                            style="animation-delay:1s">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-purple-500/10 flex items-center justify-center"><i
+                                        data-lucide="server" class="w-4 h-4 text-purple-500"></i></div>
+                                <div>
+                                    <p class="text-[10px] dark:text-slate-400 text-slate-500">Core</p>
+                                    <p class="text-xs font-semibold">Backend</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Text -->
+                <div class="reveal-right">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-widest mb-6">
+                        <i data-lucide="user" class="w-3 h-3"></i> About Me
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight mb-6 dark:text-white text-slate-900">
+                        Building systems, not just <span class="gradient-text">models</span>
+                    </h2>
+                    <div class="space-y-4 dark:text-slate-400 text-slate-600 leading-relaxed">
+                        <p>I'm an MCA student with a deep focus on AI, Machine Learning, and systems engineering. While
+                            most stop at training models, I go further — building the entire pipeline from data
+                            ingestion to deployment.</p>
+                        <p>My work spans <span class="text-cyan-500 font-medium">NLP-driven resume matching</span>,
+                            real-time emotion detection, sentiment analysis at scale, and stealth data extraction
+                            systems that handle millions of records.</p>
+                        <p
+                            class="text-lg font-medium dark:text-white text-slate-900 border-l-4 border-cyan-500 pl-4 italic">
+                            "I don't just build models — I build systems around them."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-4 mt-8">
+                        <a href="#"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-500 hover:bg-cyan-600 text-white text-sm font-medium rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-cyan-500/20">
+                            <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+                        </a>
+                        <a href="#projects"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 dark:text-cyan-400 text-cyan-600 text-sm font-medium hover:underline transition-colors">
+                            View my work <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="relative py-24 sm:py-32 dark:bg-slate-900/50 bg-slate-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div
+                    class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-widest mb-4">
+                    <i data-lucide="zap" class="w-3 h-3"></i> Skills & Expertise
+                </div>
+                <h2 class="reveal text-3xl sm:text-4xl font-semibold tracking-tight dark:text-white text-slate-900">My
+                    Technical <span class="gradient-text">Arsenal</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                <!-- AI & ML -->
+                <div class="reveal group p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-1 glow-cyan"
+                    style="transition-delay:0.1s">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-5 group-hover:bg-cyan-500/20 transition-colors">
+                        <i data-lucide="brain" class="w-6 h-6 text-cyan-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-4 dark:text-white text-slate-900">AI & Machine Learning</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Natural Language Processing</span><span
+                                    class="text-cyan-500 font-medium">92%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-400"
+                                    style="--fill-width:92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Convolutional Neural Networks</span><span
+                                    class="text-cyan-500 font-medium">88%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-400"
+                                    style="--fill-width:88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Sentiment Analysis</span><span
+                                    class="text-cyan-500 font-medium">90%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-400"
+                                    style="--fill-width:90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Emotion Detection</span><span
+                                    class="text-cyan-500 font-medium">85%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-400"
+                                    style="--fill-width:85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend & Systems -->
+                <div class="reveal group p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 hover:border-purple-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.2s">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center mb-5 group-hover:bg-purple-500/20 transition-colors">
+                        <i data-lucide="server" class="w-6 h-6 text-purple-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-4 dark:text-white text-slate-900">Backend & Systems</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Python</span><span
+                                    class="text-purple-500 font-medium">95%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-purple-400"
+                                    style="--fill-width:95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Flask / API Development</span><span
+                                    class="text-purple-500 font-medium">88%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-purple-400"
+                                    style="--fill-width:88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Data Pipelines</span><span
+                                    class="text-purple-500 font-medium">85%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-purple-400"
+                                    style="--fill-width:85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5"><span
+                                    class="dark:text-slate-300 text-slate-700">Database Design</span><span
+                                    class="text-purple-500 font-medium">82%</span></div>
+                            <div class="h-1.5 rounded-full dark:bg-white/5 bg-slate-100">
+                                <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-purple-500 to-purple-400"
+                                    style="--fill-width:82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialized -->
+                <div class="reveal group p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 hover:border-emerald-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.3s">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-5 group-hover:bg-emerald-500/20 transition-colors">
+                        <i data-lucide="wand-2" class="w-6 h-6 text-emerald-500"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold mb-4 dark:text-white text-slate-900">Specialized Expertise</h3>
+                    <div class="space-y-3">
+                        <div
+                            class="flex items-center gap-3 p-2.5 rounded-lg dark:bg-white/5 bg-slate-50 group-hover:bg-emerald-500/5 transition-colors">
+                            <i data-lucide="workflow" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-sm dark:text-slate-300 text-slate-700">Automation Workflows</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-2.5 rounded-lg dark:bg-white/5 bg-slate-50 group-hover:bg-emerald-500/5 transition-colors">
+                            <i data-lucide="file-search" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-sm dark:text-slate-300 text-slate-700">Resume Matching Systems</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-2.5 rounded-lg dark:bg-white/5 bg-slate-50 group-hover:bg-emerald-500/5 transition-colors">
+                            <i data-lucide="database" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-sm dark:text-slate-300 text-slate-700">Data Scraping / Extraction</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-2.5 rounded-lg dark:bg-white/5 bg-slate-50 group-hover:bg-emerald-500/5 transition-colors">
+                            <i data-lucide="gauge" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-sm dark:text-slate-300 text-slate-700">Model Optimization</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-2.5 rounded-lg dark:bg-white/5 bg-slate-50 group-hover:bg-emerald-500/5 transition-colors">
+                            <i data-lucide="shield" class="w-4 h-4 text-emerald-500 flex-shrink-0"></i>
+                            <span class="text-sm dark:text-slate-300 text-slate-700">Stealth Extraction Systems</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="relative py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div
+                    class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-widest mb-4">
+                    <i data-lucide="folder-open" class="w-3 h-3"></i> Featured Projects
+                </div>
+                <h2 class="reveal text-3xl sm:text-4xl font-semibold tracking-tight dark:text-white text-slate-900">
+                    Systems I've <span class="gradient-text">Built</span></h2>
+                <p class="reveal dark:text-slate-400 text-slate-600 mt-3 max-w-lg mx-auto">Each project solves a real
+                    problem — not a tutorial exercise. Click to explore the details.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+
+                <!-- Project 1: Resume Matcher -->
+                <div class="reveal project-card group rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 overflow-hidden transition-all duration-300 hover:border-cyan-500/30 hover:-translate-y-1 cursor-pointer"
+                    style="transition-delay:0.1s">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/resume-matcher-nlp/600/300.jpg" alt="Resume Matcher"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-cyan-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">NLP</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-purple-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">Backend</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3">
+                            <div
+                                class="w-8 h-8 rounded-full dark:bg-white/10 bg-white/20 backdrop-blur-sm flex items-center justify-center expand-icon">
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-white"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold dark:text-white text-slate-900 mb-2">Resume Matcher</h3>
+                        <p class="text-sm dark:text-slate-400 text-slate-600 mb-3">NLP-based ranking system that matches
+                            candidate resumes to job descriptions using semantic similarity and keyword extraction.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">Python</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">TF-IDF</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">Flask</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">spaCy</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="border-t dark:border-white/5 border-slate-100 pt-4 space-y-3">
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Problem</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Manual resume screening is
+                                        slow, biased, and unscalable for growing teams.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Solution</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Built an NLP pipeline using
+                                        TF-IDF + cosine similarity with semantic enrichment via spaCy, exposing it
+                                        through a Flask API.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Key Features</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Multi-resume batch processing,
+                                        skill-gap analysis, ranked scoring with confidence intervals.</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-1.5"><i data-lucide="target"
+                                            class="w-3 h-3 text-cyan-500"></i><span
+                                            class="text-xs font-medium text-cyan-500">94% Accuracy</span></div>
+                                    <a href="#"
+                                        class="flex items-center gap-1.5 text-xs font-medium dark:text-slate-400 text-slate-600 hover:text-cyan-500 transition-colors"><i
+                                            data-lucide="github" class="w-3 h-3"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Sentiment Analysis -->
+                <div class="reveal project-card group rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 overflow-hidden transition-all duration-300 hover:border-purple-500/30 hover:-translate-y-1 cursor-pointer"
+                    style="transition-delay:0.2s">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/sentiment-analysis-ml/600/300.jpg" alt="Sentiment Analysis"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-purple-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">NLP</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-emerald-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">Scale</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3">
+                            <div
+                                class="w-8 h-8 rounded-full dark:bg-white/10 bg-white/20 backdrop-blur-sm flex items-center justify-center expand-icon">
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-white"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold dark:text-white text-slate-900 mb-2">Sentiment Analysis at
+                            Scale</h3>
+                        <p class="text-sm dark:text-slate-400 text-slate-600 mb-3">Deep learning model trained on 1.6M
+                            tweets to classify sentiment with high accuracy and real-time inference capability.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">PyTorch</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">LSTM</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">1.6M
+                                Dataset</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="border-t dark:border-white/5 border-slate-100 pt-4 space-y-3">
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Problem</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Understanding public opinion
+                                        at scale requires processing millions of noisy text samples accurately.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Solution</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Implemented an LSTM-based
+                                        architecture with pre-trained embeddings, handling class imbalance via weighted
+                                        loss functions.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Key Features</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Real-time tweet
+                                        classification, batch processing API, visualization dashboard with trend
+                                        analysis.</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-1.5"><i data-lucide="target"
+                                            class="w-3 h-3 text-purple-500"></i><span
+                                            class="text-xs font-medium text-purple-500">91% F1-Score</span></div>
+                                    <a href="#"
+                                        class="flex items-center gap-1.5 text-xs font-medium dark:text-slate-400 text-slate-600 hover:text-purple-500 transition-colors"><i
+                                            data-lucide="github" class="w-3 h-3"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Facial Emotion Recognition -->
+                <div class="reveal project-card group rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 overflow-hidden transition-all duration-300 hover:border-emerald-500/30 hover:-translate-y-1 cursor-pointer"
+                    style="transition-delay:0.3s">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/facial-emotion-ai/600/300.jpg"
+                            alt="Facial Emotion Recognition"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-emerald-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">CNN</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-orange-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">Real-time</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3">
+                            <div
+                                class="w-8 h-8 rounded-full dark:bg-white/10 bg-white/20 backdrop-blur-sm flex items-center justify-center expand-icon">
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-white"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold dark:text-white text-slate-900 mb-2">Facial Emotion Recognition
+                        </h3>
+                        <p class="text-sm dark:text-slate-400 text-slate-600 mb-3">Real-time emotion detection system
+                            using CNNs to classify 7 facial expressions from live video feed.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">TensorFlow</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">OpenCV</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">CNN</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="border-t dark:border-white/5 border-slate-100 pt-4 space-y-3">
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Problem</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Emotion detection in real-time
+                                        requires both high accuracy and low latency — a difficult balance.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Solution</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Designed a lightweight CNN
+                                        with data augmentation and face detection pre-processing via OpenCV Haar
+                                        cascades.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Key Features</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">7 emotion classes, 30+ FPS
+                                        inference, webcam integration, confidence score overlay.</p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-1.5"><i data-lucide="target"
+                                            class="w-3 h-3 text-emerald-500"></i><span
+                                            class="text-xs font-medium text-emerald-500">88% Accuracy</span></div>
+                                    <a href="#"
+                                        class="flex items-center gap-1.5 text-xs font-medium dark:text-slate-400 text-slate-600 hover:text-emerald-500 transition-colors"><i
+                                            data-lucide="github" class="w-3 h-3"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: COVID Detection -->
+                <div class="reveal project-card group rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 overflow-hidden transition-all duration-300 hover:border-red-500/30 hover:-translate-y-1 cursor-pointer"
+                    style="transition-delay:0.4s">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://picsum.photos/seed/covid-cnn-detection/600/300.jpg" alt="COVID Detection"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            loading="lazy" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent"></div>
+                        <div class="absolute top-3 left-3 flex gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-red-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">CNN</span>
+                            <span
+                                class="px-2.5 py-1 rounded-md bg-cyan-500/90 text-white text-[10px] font-semibold uppercase tracking-wider">Healthcare</span>
+                        </div>
+                        <div class="absolute bottom-3 right-3">
+                            <div
+                                class="w-8 h-8 rounded-full dark:bg-white/10 bg-white/20 backdrop-blur-sm flex items-center justify-center expand-icon">
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-white"></i></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold dark:text-white text-slate-900 mb-2">COVID Detection using CNN
+                        </h3>
+                        <p class="text-sm dark:text-slate-400 text-slate-600 mb-3">Deep learning model to detect
+                            COVID-19 from chest X-ray images with high sensitivity and specificity.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">Keras</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">CNN</span>
+                            <span
+                                class="px-2 py-0.5 rounded text-[10px] font-medium dark:bg-white/5 bg-slate-100 dark:text-slate-400 text-slate-600">Medical
+                                AI</span>
+                        </div>
+                        <div class="project-details">
+                            <div class="border-t dark:border-white/5 border-slate-100 pt-4 space-y-3">
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Problem</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Rapid, accurate COVID
+                                        detection from chest X-rays to assist overwhelmed diagnostic systems.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Solution</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Built a custom CNN
+                                        architecture with transfer learning from pre-trained models, fine-tuned on
+                                        curated X-ray datasets.</p>
+                                </div>
+                                <div>
+                                    <p
+                                        class="text-[10px] uppercase tracking-wider dark:text-slate-500 text-slate-400 mb-1">
+                                        Key Features</p>
+                                    <p class="text-xs dark:text-slate-300 text-slate-600">Grad-CAM visualizations,
+                                        multi-class classification (COVID/Normal/Pneumonia), confusion matrix analysis.
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <div class="flex items-center gap-1.5"><i data-lucide="target"
+                                            class="w-3 h-3 text-red-500"></i><span
+                                            class="text-xs font-medium text-red-500">96% Accuracy</span></div>
+                                    <a href="#"
+                                        class="flex items-center gap-1.5 text-xs font-medium dark:text-slate-400 text-slate-600 hover:text-red-500 transition-colors"><i
+                                            data-lucide="github" class="w-3 h-3"></i> GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WORK APPROACH SECTION ==================== -->
+    <section id="approach" class="relative py-24 sm:py-32 dark:bg-slate-900/50 bg-slate-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div
+                    class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-widest mb-4">
+                    <i data-lucide="git-branch" class="w-3 h-3"></i> How I Work
+                </div>
+                <h2 class="reveal text-3xl sm:text-4xl font-semibold tracking-tight dark:text-white text-slate-900">My
+                    Systems <span class="gradient-text">Approach</span></h2>
+                <p class="reveal dark:text-slate-400 text-slate-600 mt-3 max-w-lg mx-auto">From problem to production —
+                    a structured, iterative process.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="reveal workflow-connector group p-6 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.1s">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-cyan-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-cyan-500/20 transition-colors relative">
+                        <span
+                            class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-cyan-500 text-white text-[10px] font-bold flex items-center justify-center">1</span>
+                        <i data-lucide="search" class="w-6 h-6 text-cyan-500"></i>
+                    </div>
+                    <h3 class="font-semibold dark:text-white text-slate-900 mb-2">Problem Analysis</h3>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">Deconstruct the problem, define metrics, and
+                        map the data landscape.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="reveal workflow-connector group p-6 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-purple-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.2s">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-purple-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-purple-500/20 transition-colors relative">
+                        <span
+                            class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-purple-500 text-white text-[10px] font-bold flex items-center justify-center">2</span>
+                        <i data-lucide="database" class="w-6 h-6 text-purple-500"></i>
+                    </div>
+                    <h3 class="font-semibold dark:text-white text-slate-900 mb-2">Data Processing</h3>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">Clean, transform, and engineer features. Build
+                        robust data pipelines.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="reveal workflow-connector group p-6 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-emerald-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.3s">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-emerald-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-emerald-500/20 transition-colors relative">
+                        <span
+                            class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center">3</span>
+                        <i data-lucide="cpu" class="w-6 h-6 text-emerald-500"></i>
+                    </div>
+                    <h3 class="font-semibold dark:text-white text-slate-900 mb-2">Model Building</h3>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">Train, tune, and validate. Iterate until
+                        performance meets the threshold.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="reveal group p-6 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.4s">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mx-auto mb-5 group-hover:bg-orange-500/20 transition-colors relative">
+                        <span
+                            class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center">4</span>
+                        <i data-lucide="rocket" class="w-6 h-6 text-orange-500"></i>
+                    </div>
+                    <h3 class="font-semibold dark:text-white text-slate-900 mb-2">Deployment</h3>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">Ship as API, pipeline, or service. Monitor,
+                        scale, and maintain.</p>
+                </div>
+            </div>
+
+            <!-- Workflow visual line -->
+            <div class="hidden lg:block relative mt-8">
+                <div
+                    class="reveal h-0.5 bg-gradient-to-r from-cyan-500 via-purple-500 via-emerald-500 to-orange-500 rounded-full opacity-30">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS / METRICS ==================== -->
+    <section id="metrics" class="relative py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div
+                    class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-widest mb-4">
+                    <i data-lucide="bar-chart-3" class="w-3 h-3"></i> Metrics
+                </div>
+                <h2 class="reveal text-3xl sm:text-4xl font-semibold tracking-tight dark:text-white text-slate-900">
+                    Numbers That <span class="gradient-text">Speak</span></h2>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="reveal group p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-cyan-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.1s">
+                    <div class="metric-number text-3xl sm:text-4xl font-bold gradient-text mb-2" data-target="96"
+                        data-suffix="%">0%</div>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">Best Model Accuracy</p>
+                    <p class="text-[10px] dark:text-slate-500 text-slate-400 mt-1">COVID Detection CNN</p>
+                </div>
+                <div class="reveal group p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-purple-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.2s">
+                    <div class="metric-number text-3xl sm:text-4xl font-bold gradient-text mb-2" data-target="1.6"
+                        data-suffix="M" data-decimal="true">0M</div>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">Dataset Scale Handled</p>
+                    <p class="text-[10px] dark:text-slate-500 text-slate-400 mt-1">Sentiment Analysis</p>
+                </div>
+                <div class="reveal group p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-emerald-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.3s">
+                    <div class="metric-number text-3xl sm:text-4xl font-bold gradient-text mb-2" data-target="30"
+                        data-suffix="+">0+</div>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">FPS Real-time</p>
+                    <p class="text-[10px] dark:text-slate-500 text-slate-400 mt-1">Emotion Recognition</p>
+                </div>
+                <div class="reveal group p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 text-center hover:border-orange-500/30 transition-all duration-300 hover:-translate-y-1"
+                    style="transition-delay:0.4s">
+                    <div class="metric-number text-3xl sm:text-4xl font-bold gradient-text mb-2" data-target="8"
+                        data-suffix="+">0+</div>
+                    <p class="text-sm dark:text-slate-400 text-slate-600">Systems Deployed</p>
+                    <p class="text-[10px] dark:text-slate-500 text-slate-400 mt-1">End-to-End Projects</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="relative py-24 sm:py-32 dark:bg-slate-900/50 bg-slate-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Left -->
+                <div class="reveal-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full dark:bg-cyan-500/10 bg-cyan-50 text-cyan-600 dark:text-cyan-400 text-xs font-semibold uppercase tracking-widest mb-6">
+                        <i data-lucide="mail" class="w-3 h-3"></i> Get In Touch
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight dark:text-white text-slate-900 mb-4">
+                        Let's build something <span class="gradient-text">intelligent.</span>
+                    </h2>
+                    <p class="dark:text-slate-400 text-slate-600 leading-relaxed mb-8">
+                        Whether you need an automation pipeline, a scalable backend, or an AI-powered system — I'm ready
+                        to help you turn complexity into efficiency.
+                    </p>
+
+                    <div class="space-y-4">
+                        <a href="mailto:hello@aideveloper.dev"
+                            class="flex items-center gap-4 p-4 rounded-xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 hover:border-cyan-500/30 transition-all duration-200 group">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
+                                <i data-lucide="mail" class="w-5 h-5 text-cyan-500"></i></div>
+                            <div>
+                                <p class="text-[10px] dark:text-slate-500 text-slate-400 uppercase tracking-wider">Email
+                                </p>
+                                <p class="text-sm font-medium dark:text-white text-slate-900">hello@aideveloper.dev</p>
+                            </div>
+                        </a>
+                        <a href="#"
+                            class="flex items-center gap-4 p-4 rounded-xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 hover:border-purple-500/30 transition-all duration-200 group">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center group-hover:bg-purple-500/20 transition-colors">
+                                <i data-lucide="github" class="w-5 h-5 text-purple-500"></i></div>
+                            <div>
+                                <p class="text-[10px] dark:text-slate-500 text-slate-400 uppercase tracking-wider">
+                                    GitHub</p>
+                                <p class="text-sm font-medium dark:text-white text-slate-900">github.com/aideveloper</p>
+                            </div>
+                        </a>
+                        <a href="#"
+                            class="flex items-center gap-4 p-4 rounded-xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 hover:border-blue-500/30 transition-all duration-200 group">
+                            <div
+                                class="w-10 h-10 rounded-lg bg-blue-500/10 flex items-center justify-center group-hover:bg-blue-500/20 transition-colors">
+                                <i data-lucide="linkedin" class="w-5 h-5 text-blue-500"></i></div>
+                            <div>
+                                <p class="text-[10px] dark:text-slate-500 text-slate-400 uppercase tracking-wider">
+                                    LinkedIn</p>
+                                <p class="text-sm font-medium dark:text-white text-slate-900">
+                                    linkedin.com/in/aideveloper</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="reveal-right">
+                    <form id="contact-form"
+                        class="p-6 sm:p-8 rounded-2xl dark:bg-slate-800/50 bg-white border dark:border-white/5 border-slate-200 glow-cyan space-y-5">
+                        <div>
+                            <label class="block text-sm font-medium dark:text-slate-300 text-slate-700 mb-1.5">Name
+                                <span class="text-red-500">*</span></label>
+                            <input type="text" id="form-name" placeholder="Your name" required
+                                class="w-full px-4 py-3 rounded-xl dark:bg-white/5 bg-slate-50 border dark:border-white/10 border-slate-200 dark:text-white text-slate-900 text-sm placeholder:dark:text-slate-500 placeholder:text-slate-400 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20 transition-all" />
+                            <p class="form-error text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium dark:text-slate-300 text-slate-700 mb-1.5">Email
+                                <span class="text-red-500">*</span></label>
+                            <input type="email" id="form-email" placeholder="your@email.com" required
+                                class="w-full px-4 py-3 rounded-xl dark:bg-white/5 bg-slate-50 border dark:border-white/10 border-slate-200 dark:text-white text-slate-900 text-sm placeholder:dark:text-slate-500 placeholder:text-slate-400 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20 transition-all" />
+                            <p class="form-error text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium dark:text-slate-300 text-slate-700 mb-1.5">Project
+                                Type</label>
+                            <select id="form-type"
+                                class="w-full px-4 py-3 rounded-xl dark:bg-white/5 bg-slate-50 border dark:border-white/10 border-slate-200 dark:text-white text-slate-900 text-sm focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20 transition-all">
+                                <option value="" class="dark:bg-slate-800 bg-white">Select a type...</option>
+                                <option value="automation" class="dark:bg-slate-800 bg-white">Automation Pipeline
+                                </option>
+                                <option value="backend" class="dark:bg-slate-800 bg-white">Backend System</option>
+                                <option value="ai" class="dark:bg-slate-800 bg-white">AI / ML Solution</option>
+                                <option value="data" class="dark:bg-slate-800 bg-white">Data Extraction</option>
+                                <option value="other" class="dark:bg-slate-800 bg-white">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium dark:text-slate-300 text-slate-700 mb-1.5">Message
+                                <span class="text-red-500">*</span></label>
+                            <textarea id="form-message" rows="4" placeholder="Tell me about your project..." required
+                                class="w-full px-4 py-3 rounded-xl dark:bg-white/5 bg-slate-50 border dark:border-white/10 border-slate-200 dark:text-white text-slate-900 text-sm placeholder:dark:text-slate-500 placeholder:text-slate-400 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20 transition-all resize-none"></textarea>
+                            <p class="form-error text-red-500 text-xs mt-1 hidden"></p>
+                        </div>
+                        <button type="submit"
+                            class="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-cyan-500 hover:bg-cyan-600 text-white font-medium rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-cyan-500/20">
+                            <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t dark:border-white/5 border-slate-200 py-8">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <div
+                    class="w-7 h-7 rounded-md bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center text-white font-bold text-[10px]">
+                    AI</div>
+                <span class="text-sm dark:text-slate-400 text-slate-600">© 2025 AI Developer. Built with
+                    precision.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#" class="dark:text-slate-500 text-slate-400 hover:text-cyan-500 transition-colors"><i
+                        data-lucide="github" class="w-4 h-4"></i></a>
+                <a href="#" class="dark:text-slate-500 text-slate-400 hover:text-cyan-500 transition-colors"><i
+                        data-lucide="linkedin" class="w-4 h-4"></i></a>
+                <a href="#" class="dark:text-slate-500 text-slate-400 hover:text-cyan-500 transition-colors"><i
+                        data-lucide="twitter" class="w-4 h-4"></i></a>
+                <a href="mailto:hello@aideveloper.dev"
+                    class="dark:text-slate-500 text-slate-400 hover:text-cyan-500 transition-colors"><i
+                        data-lucide="mail" class="w-4 h-4"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST ==================== -->
+    <div id="toast"
+        class="toast fixed bottom-6 right-6 z-50 px-5 py-3 rounded-xl dark:bg-slate-800 bg-white border dark:border-white/10 border-slate-200 shadow-2xl flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 flex items-center justify-center"><i data-lucide="check-circle"
+                class="w-4 h-4 text-emerald-500"></i></div>
+        <div>
+            <p class="text-sm font-medium dark:text-white text-slate-900">Message sent!</p>
+            <p class="text-xs dark:text-slate-400 text-slate-600">I'll get back to you soon.</p>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ===== NEURAL NETWORK CANVAS =====
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let nodes = [];
+        let animFrame;
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+            canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+
+        function createNodes() {
+            const w = canvas.offsetWidth;
+            const h = canvas.offsetHeight;
+            const count = window.innerWidth < 640 ? 40 : 80;
+            nodes = [];
+            for (let i = 0; i < count; i++) {
+                nodes.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: (Math.random() - 0.5) * 0.4,
+                    r: Math.random() * 2 + 1
+                });
+            }
+        }
+
+        function drawNeural() {
+            const w = canvas.offsetWidth;
+            const h = canvas.offsetHeight;
+            ctx.clearRect(0, 0, w, h);
+
+            const isDark = document.documentElement.classList.contains('dark');
+            const lineColor = isDark ? 'rgba(6,182,212,' : 'rgba(6,182,212,';
+            const nodeColor = isDark ? 'rgba(6,182,212,0.6)' : 'rgba(6,182,212,0.4)';
+
+            // Update positions
+            nodes.forEach(n => {
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < 0 || n.x > w) n.vx *= -1;
+                if (n.y < 0 || n.y > h) n.vy *= -1;
+            });
+
+            // Draw connections
+            const maxDist = 150;
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x;
+                    const dy = nodes[i].y - nodes[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < maxDist) {
+                        const alpha = (1 - dist / maxDist) * (isDark ? 0.15 : 0.08);
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.strokeStyle = lineColor + alpha + ')';
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw nodes
+            nodes.forEach(n => {
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fillStyle = nodeColor;
+                ctx.fill();
+            });
+
+            animFrame = requestAnimationFrame(drawNeural);
+        }
+
+        resizeCanvas();
+        createNodes();
+        drawNeural();
+        window.addEventListener('resize', () => { resizeCanvas(); createNodes(); });
+
+        // ===== TYPING ANIMATION =====
+        const typingPhrases = [
+            'Automation Pipelines',
+            'Scalable Backend Systems',
+            'NLP-Based Solutions',
+            'Data Extraction Engines',
+            'Intelligent Classification',
+            'Real-Time AI Systems'
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingEl = document.getElementById('typing-text');
+
+        function typeEffect() {
+            const current = typingPhrases[phraseIndex];
+            if (isDeleting) {
+                typingEl.textContent = current.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingEl.textContent = current.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 30 : 60;
+
+            if (!isDeleting && charIndex === current.length) {
+                speed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+                speed = 300;
+            }
+
+            setTimeout(typeEffect, speed);
+        }
+        typeEffect();
+
+        // ===== SCROLL REVEAL =====
+        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.style.transitionDelay || '0s';
+                    entry.target.style.transitionDelay = delay;
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== SKILL BAR ANIMATION =====
+        const skillBars = document.querySelectorAll('.skill-bar-fill');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, { threshold: 0.5 });
+        skillBars.forEach(bar => skillObserver.observe(bar));
+
+        // ===== METRIC COUNTER ANIMATION =====
+        const metrics = document.querySelectorAll('.metric-number');
+        const metricObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.animated) {
+                    entry.target.dataset.animated = 'true';
+                    const target = parseFloat(entry.target.dataset.target);
+                    const suffix = entry.target.dataset.suffix || '';
+                    const isDecimal = entry.target.dataset.decimal === 'true';
+                    const duration = 1500;
+                    const start = performance.now();
+
+                    function animate(now) {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        const value = isDecimal
+                            ? (eased * target).toFixed(1)
+                            : Math.floor(eased * target);
+                        entry.target.textContent = value + suffix;
+                        if (progress < 1) requestAnimationFrame(animate);
+                    }
+                    requestAnimationFrame(animate);
+                }
+            });
+        }, { threshold: 0.5 });
+        metrics.forEach(m => metricObserver.observe(m));
+
+        // ===== DARK/LIGHT MODE TOGGLE =====
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+            lucide.createIcons();
+        });
+
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.remove('dark');
+        }
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMenu() {
+            mobileMenu.classList.add('open');
+            mobileOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeMenu() {
+            mobileMenu.classList.remove('open');
+            mobileOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        mobileMenuClose.addEventListener('click', closeMenu);
+        mobileOverlay.addEventListener('click', closeMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+            lastScroll = scrollY;
+        });
+
+        // ===== PROJECT CARD MOBILE TOGGLE =====
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function (e) {
+                if (window.innerWidth < 768) {
+                    this.classList.toggle('expanded');
+                }
+            });
+        });
+
+        // ===== CONTACT FORM VALIDATION =====
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            let valid = true;
+
+            // Reset errors
+            this.querySelectorAll('.form-error').forEach(err => { err.classList.add('hidden'); err.textContent = ''; });
+            this.querySelectorAll('input, textarea').forEach(inp => inp.classList.remove('border-red-500'));
+
+            const name = document.getElementById('form-name');
+            const email = document.getElementById('form-email');
+            const message = document.getElementById('form-message');
+
+            if (!name.value.trim()) {
+                showFieldError(name, 'Name is required.');
+                valid = false;
+            }
+
+            if (!email.value.trim()) {
+                showFieldError(email, 'Email is required.');
+                valid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+                showFieldError(email, 'Please enter a valid email.');
+                valid = false;
+            }
+
+            if (!message.value.trim()) {
+                showFieldError(message, 'Message is required.');
+                valid = false;
+            } else if (message.value.trim().length < 10) {
+                showFieldError(message, 'Message must be at least 10 characters.');
+                valid = false;
+            }
+
+            if (valid) {
+                // Show toast
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 4000);
+                this.reset();
+            }
+        });
+
+        function showFieldError(field, msg) {
+            field.classList.add('border-red-500');
+            const error = field.parentElement.querySelector('.form-error');
+            if (error) { error.textContent = msg; error.classList.remove('hidden'); }
+        }
+
+        // ===== SMOOTH SCROLL FOR NAV LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ===== ACTIVE NAV LINK HIGHLIGHT =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-cyan-500', 'dark:text-cyan-400');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('text-cyan-500', 'dark:text-cyan-400');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

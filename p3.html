@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Invisible Architect — Backend & Automation Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: { DEFAULT: '#121212', 50: '#1A1A1A', 100: '#222222', 200: '#2A2A2A', 300: '#333333', 400: '#444444' },
+            lime: { DEFAULT: '#BFFF00', dim: '#8FBF00', dark: '#5C7A00', glow: 'rgba(191,255,0,0.15)' },
+            cyan: { DEFAULT: '#00D4FF', dim: '#0099BB', glow: 'rgba(0,212,255,0.15)' },
+            red: { terminal: '#FF5F56' },
+            yellow: { terminal: '#FFBD2E' },
+            green: { terminal: '#27C93F' },
+          },
+          fontFamily: {
+            mono: ['JetBrains Mono', 'monospace'],
+            sans: ['Manrope', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    ::selection { background: #BFFF00; color: #121212; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #121212; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #BFFF00; }
+
+    body { background: #121212; color: #e0e0e0; font-family: 'Manrope', sans-serif; }
+
+    .grid-overlay {
+      background-image:
+        linear-gradient(rgba(191,255,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(191,255,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .scan-line {
+      position: absolute; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(191,255,0,0.3), transparent);
+      animation: scanDown 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scanDown {
+      0% { top: -2px; opacity: 0; }
+      5% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .cursor-blink::after {
+      content: '█'; animation: blink 1s step-end infinite; color: #BFFF00;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in { animation: fadeInUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; opacity: 0; }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+    .delay-600 { animation-delay: 0.6s; }
+
+    /* Custom Typewriter Cursor Effect */
+    .typing-cursor::after {
+      content: '|';
+      animation: blink 0.8s step-end infinite;
+      color: #BFFF00;
+    }
+
+    /* Mouse Tracking Spotlight Card Wrapper */
+    .glow-card {
+      position: relative;
+      background: #0D0D0D;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .glow-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: radial-gradient(
+        250px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        rgba(191, 255, 0, 0.22),
+        transparent 60%
+      );
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .glow-card:hover::before {
+      opacity: 1;
+    }
+    .glow-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .terminal-window {
+      border: 1px solid #333;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .terminal-window:hover {
+      border-color: #BFFF00;
+      box-shadow: 0 0 30px rgba(191,255,0,0.05);
+    }
+
+    .terminal-bar {
+      background: #1A1A1A;
+      border-bottom: 1px solid #333;
+      padding: 10px 14px;
+    }
+
+    .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .glow-text { text-shadow: 0 0 20px rgba(191,255,0,0.3); }
+    .glow-line { box-shadow: 0 0 8px rgba(191,255,0,0.4); }
+
+    .pillar-card {
+      border: 1px solid #2A2A2A;
+      background: #161616;
+      position: relative;
+      overflow: hidden;
+    }
+    .pillar-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #BFFF00, transparent);
+      opacity: 0; transition: opacity 0.4s ease;
+    }
+    .pillar-card:hover { border-color: #444; transform: translateY(-4px); }
+    .pillar-card:hover::after { opacity: 1; }
+
+    .tech-badge {
+      border: 1px solid #2A2A2A;
+      background: #1A1A1A;
+      transition: all 0.3s ease;
+    }
+    .tech-badge:hover {
+      border-color: #BFFF00;
+      background: rgba(191,255,0,0.05);
+      box-shadow: 0 0 15px rgba(191,255,0,0.08);
+    }
+
+    .nav-link {
+      position: relative; color: #888;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+      background: #BFFF00; transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #BFFF00; }
+    .nav-link:hover::after { width: 100%; }
+
+    .code-keyword { color: #FF79C6; }
+    .code-string { color: #F1FA8C; }
+    .code-func { color: #50FA7B; }
+    .code-comment { color: #6272A4; }
+    .code-var { color: #8BE9FD; }
+    .code-const { color: #BD93F9; }
+    .code-operator { color: #FF79C6; }
+    .code-number { color: #BD93F9; }
+    .code-decorator { color: #BFFF00; }
+
+    .cta-primary {
+      background: #BFFF00; color: #121212; font-weight: 700;
+      transition: all 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .cta-primary:hover {
+      background: #D4FF33;
+      box-shadow: 0 0 30px rgba(191,255,0,0.3);
+      transform: translateY(-1px);
+    }
+
+    .cta-secondary {
+      border: 1px solid #444; color: #e0e0e0;
+      transition: all 0.3s ease;
+    }
+    .cta-secondary:hover {
+      border-color: #BFFF00; color: #BFFF00;
+      box-shadow: 0 0 20px rgba(191,255,0,0.1);
+    }
+
+    .flow-line {
+      position: absolute; width: 1px; background: linear-gradient(to bottom, #BFFF00, transparent);
+      animation: flowDown 3s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes flowDown {
+      0% { transform: translateY(-100%); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(200px); opacity: 0; }
+    }
+
+    .stat-number {
+      background: linear-gradient(135deg, #BFFF00, #00D4FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: #1A1A1A; border: 1px solid #BFFF00; border-radius: 8px;
+      padding: 16px 24px; color: #BFFF00; font-family: 'JetBrains Mono', monospace;
+      font-size: 13px; transform: translateY(120px); opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      box-shadow: 0 0 30px rgba(191,255,0,0.15);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Simulated Output Panel styling */
+    .terminal-output-panel {
+      border-top: 1px dashed #2A2A2A;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #A0A0A0;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+  <div class="fixed inset-0 grid-overlay pointer-events-none z-0"></div>
+
+  <div id="toast" class="toast"></div>
+
+  <nav class="fixed top-0 left-0 right-0 z-50 border-b border-charcoal-200/50" style="background: rgba(18,18,18,0.85); backdrop-filter: blur(16px);">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-8 h-8 border border-lime flex items-center justify-center rounded-sm group-hover:bg-lime/10 transition-colors duration-300">
+          <iconify-icon icon="lucide:terminal" class="text-lime text-sm"></iconify-icon>
+        </div>
+        <span class="font-mono text-sm font-600 text-neutral-300 tracking-tight">INVISIBLE<span class="text-lime">.ARCH</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#pillars" class="nav-link font-mono text-xs tracking-wider uppercase">Systems</a>
+        <a href="#projects" class="nav-link font-mono text-xs tracking-wider uppercase">Projects</a>
+        <a href="#stack" class="nav-link font-mono text-xs tracking-wider uppercase">Stack</a>
+        <a href="#contact" class="cta-primary font-mono text-xs tracking-wider uppercase px-5 py-2.5 rounded-sm">Request Audit</a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden text-neutral-400 hover:text-lime transition-colors" aria-label="Menu">
+        <iconify-icon icon="lucide:menu" width="22"></iconify-icon>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-charcoal flex flex-col">
+    <div class="flex items-center justify-between px-5 h-16 border-b border-charcoal-200">
+      <span class="font-mono text-sm font-600 text-neutral-300">INVISIBLE<span class="text-lime">.ARCH</span></span>
+      <button id="closeMenu" class="text-neutral-400 hover:text-lime transition-colors" aria-label="Close">
+        <iconify-icon icon="lucide:x" width="22"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex flex-col gap-1 p-5 flex-1">
+      <a href="#pillars" class="mobile-link font-mono text-sm text-neutral-400 hover:text-lime hover:bg-charcoal-50 px-4 py-3 rounded transition-all">[ Systems ]</a>
+      <a href="#projects" class="mobile-link font-mono text-sm text-neutral-400 hover:text-lime hover:bg-charcoal-50 px-4 py-3 rounded transition-all">[ Projects ]</a>
+      <a href="#stack" class="mobile-link font-mono text-sm text-neutral-400 hover:text-lime hover:bg-charcoal-50 px-4 py-3 rounded transition-all">[ Stack ]</a>
+      <a href="#contact" class="mobile-link font-mono text-sm text-neutral-400 hover:text-lime hover:bg-charcoal-50 px-4 py-3 rounded transition-all">[ Contact ]</a>
+    </div>
+    <div class="p-5 border-t border-charcoal-200">
+      <a href="#contact" class="mobile-link cta-primary block text-center font-mono text-xs tracking-wider uppercase px-5 py-3 rounded-sm">Request Technical Audit</a>
+    </div>
+  </div>
+
+  <section class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <div class="scan-line"></div>
+
+    <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+      <canvas id="heroCanvas" class="absolute inset-0 w-full h-full opacity-[0.05]"></canvas>
+    </div>
+
+    <div class="absolute top-0 left-[20%] w-px h-full bg-gradient-to-b from-transparent via-charcoal-200/30 to-transparent pointer-events-none hidden lg:block"></div>
+    <div class="absolute top-0 right-[25%] w-px h-full bg-gradient-to-b from-transparent via-charcoal-200/30 to-transparent pointer-events-none hidden lg:block"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 md:px-8 w-full py-20 md:py-0">
+      <div class="max-w-3xl">
+        <div class="animate-in flex items-center gap-2.5 mb-8">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime opacity-50"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-lime"></span>
+          </span>
+          <span class="font-mono text-xs text-neutral-500 tracking-wider uppercase">Systems Online — Accepting New Projects</span>
+        </div>
+
+        <h1 class="animate-in delay-100 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-800 leading-[0.95] tracking-tight mb-6">
+          <span class="text-neutral-100">Engineering the</span><br>
+          <span class="text-lime glow-text">Invisible</span><span class="text-neutral-500">:</span><br>
+          <span class="text-neutral-300">Scalable Backends</span><br>
+          <span class="text-neutral-500">&amp; </span><span id="typewriterTarget" class="text-neutral-500 typing-cursor"></span>
+        </h1>
+
+        <p class="animate-in delay-200 text-base md:text-lg text-neutral-500 leading-relaxed max-w-xl mb-10 font-light">
+          I build high-performance Python systems that navigate the complex web, bypass sophisticated detection, and turn raw digital noise into structured, actionable data.
+        </p>
+
+        <div class="animate-in delay-300 flex flex-col sm:flex-row gap-4">
+          <a href="#projects" class="cta-primary font-mono text-xs tracking-wider uppercase px-7 py-3.5 rounded-sm inline-flex items-center justify-center gap-2.5">
+            <iconify-icon icon="lucide:code-2" class="text-sm"></iconify-icon>
+            View My Systems
+          </a>
+          <a href="#contact" class="cta-secondary font-mono text-xs tracking-wider uppercase px-7 py-3.5 rounded-sm inline-flex items-center justify-center gap-2.5">
+            <iconify-icon icon="lucide:scan-search" class="text-sm"></iconify-icon>
+            Request a Technical Audit
+          </a>
+        </div>
+
+        <div class="animate-in delay-400 mt-16 flex flex-wrap gap-8 md:gap-14">
+          <div>
+            <div class="stat-number font-mono text-3xl md:text-4xl font-700">99.9%</div>
+            <div class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest mt-1">System Uptime</div>
+          </div>
+          <div>
+            <div class="stat-number font-mono text-3xl md:text-4xl font-700">50M+</div>
+            <div class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest mt-1">Data Points / Day</div>
+          </div>
+          <div>
+            <div class="stat-number font-mono text-3xl md:text-4xl font-700">0</div>
+            <div class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest mt-1">Detections / Month</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-in delay-600">
+      <span class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest">Scroll</span>
+      <div class="w-px h-8 bg-gradient-to-b from-lime/50 to-transparent"></div>
+    </div>
+  </section>
+
+  <section id="pillars" class="relative py-24 md:py-32">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-charcoal-200/50 to-transparent"></div>
+
+    <div class="max-w-6xl mx-auto px-5 md:px-8">
+      <div class="mb-16 md:mb-20">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-px bg-lime glow-line"></div>
+          <span class="font-mono text-xs text-lime tracking-widest uppercase">// Core Systems</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-700 tracking-tight text-neutral-200 leading-tight">
+          Three Pillars of<br><span class="text-neutral-500">Operational Excellence</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="pillar-card rounded-lg p-7 md:p-8 flex flex-col">
+          <div class="w-10 h-10 border border-charcoal-300 rounded-sm flex items-center justify-center mb-6 text-lime">
+            <iconify-icon icon="lucide:shield-eye" width="20"></iconify-icon>
+          </div>
+          <div class="font-mono text-[10px] text-lime/60 tracking-widest uppercase mb-3">Pillar 01</div>
+          <h3 class="text-xl font-600 text-neutral-200 tracking-tight mb-4">Stealth Web Intelligence</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed mb-6 flex-1">
+            Playwright/Python systems engineered to mimic human behavior with surgical precision. Built to defeat modern anti-bot infrastructure.
+          </p>
+          <div class="space-y-2.5 border-t border-charcoal-200/50 pt-5">
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Fingerprint rotation & canvas spoofing</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Stealth JS patching at runtime</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Randomized interaction models</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar-card rounded-lg p-7 md:p-8 flex flex-col">
+          <div class="w-10 h-10 border border-charcoal-300 rounded-sm flex items-center justify-center mb-6 text-lime">
+            <iconify-icon icon="lucide:server" width="20"></iconify-icon>
+          </div>
+          <div class="font-mono text-[10px] text-lime/60 tracking-widest uppercase mb-3">Pillar 02</div>
+          <h3 class="text-xl font-600 text-neutral-200 tracking-tight mb-4">Scalable Backend Architecture</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed mb-6 flex-1">
+            FastAPI-powered distributed systems designed to replace fragile hardcoded scripts with dynamic, configuration-driven APIs.
+          </p>
+          <div class="space-y-2.5 border-t border-charcoal-200/50 pt-5">
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Dynamic configuration APIs</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">99.9% uptime monitoring systems</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Auto-scaling worker pipelines</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pillar-card rounded-lg p-7 md:p-8 flex flex-col">
+          <div class="w-10 h-10 border border-charcoal-300 rounded-sm flex items-center justify-center mb-6 text-lime">
+            <iconify-icon icon="lucide:crosshair" width="20"></iconify-icon>
+          </div>
+          <div class="font-mono text-[10px] text-lime/60 tracking-widest uppercase mb-3">Pillar 03</div>
+          <h3 class="text-xl font-600 text-neutral-200 tracking-tight mb-4">Precision Data Extraction</h3>
+          <p class="text-sm text-neutral-500 leading-relaxed mb-6 flex-1">
+            Granular extraction at scale — capturing deep engagement metrics, real-time social signals, and maintaining persistent session consistency.
+          </p>
+          <div class="space-y-2.5 border-t border-charcoal-200/50 pt-5">
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Deep engagement metric capture</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Real-time social monitoring</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <iconify-icon icon="lucide:check" class="text-lime text-xs flex-shrink-0"></iconify-icon>
+              <span class="font-mono text-xs text-neutral-400">Persistent session management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="relative py-24 md:py-32">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-charcoal-200/50 to-transparent"></div>
+
+    <div class="absolute left-[10%] top-0 flow-line h-48" style="animation-delay: 0s;" aria-hidden="true"></div>
+    <div class="absolute left-[50%] top-0 flow-line h-48" style="animation-delay: 1s;" aria-hidden="true"></div>
+    <div class="absolute left-[85%] top-0 flow-line h-48" style="animation-delay: 2s;" aria-hidden="true"></div>
+
+    <div class="max-w-6xl mx-auto px-5 md:px-8">
+      <div class="mb-16 md:mb-20">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-px bg-lime glow-line"></div>
+          <span class="font-mono text-xs text-lime tracking-widest uppercase">// System Blueprints</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-700 tracking-tight text-neutral-200 leading-tight">
+          A Peek Behind<br><span class="text-neutral-500">the Curtain</span>
+        </h2>
+      </div>
+
+      <div class="terminal-window mb-8">
+        <div class="terminal-bar flex items-center">
+          <div class="terminal-dot bg-red-terminal"></div>
+          <div class="terminal-dot bg-yellow-terminal ml-1.5"></div>
+          <div class="terminal-dot bg-green-terminal ml-1.5"></div>
+          <span class="font-mono text-[11px] text-neutral-500 ml-3">social_intel_hub.py</span>
+          <button data-project="social" class="run-script-btn ml-auto font-mono text-[10px] bg-charcoal border border-charcoal-300 text-neutral-400 px-2 py-0.5 rounded hover:border-lime hover:text-lime transition-all flex items-center gap-1.5">
+            ./run
+          </button>
+        </div>
+        <div class="p-5 md:p-7">
+          <div class="flex flex-col lg:flex-row gap-6 lg:gap-10">
+            <div class="flex-1">
+              <div class="font-mono text-xs text-lime/70 mb-3 tracking-wider">PROJECT_A :: SOCIAL_INTELLIGENCE</div>
+              <h3 class="text-lg md:text-xl font-600 text-neutral-200 mb-3 tracking-tight">Real-Time Social Intelligence Hub</h3>
+              <p class="text-sm text-neutral-500 leading-relaxed mb-5">
+                A persistent browser-state system that monitors encrypted Telegram groups and Facebook communities in real-time. Triggers instant desktop notifications and webhook dispatches when target keywords or engagement thresholds are detected.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Playwright</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">WebSockets</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Webhooks</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Persistent Sessions</span>
+              </div>
+            </div>
+            <div class="flex-1 lg:max-w-md">
+              <div class="bg-charcoal rounded-md p-4 md:p-5 font-mono text-[11px] leading-5 overflow-x-auto">
+                <div><span class="code-keyword">class</span> <span class="code-func">SocialIntelHub</span>:</div>
+                <div class="pl-4"><span class="code-keyword">def</span> <span class="code-func">__init__</span>(<span class="code-var">self</span>, config):</div>
+                <div class="pl-8"><span class="code-var">self</span>.sessions = PersistentStore()</div>
+                <div class="pl-8"><span class="code-var">self</span>.dispatcher = WebhookRelay()</div>
+                <div class="pl-4"></div>
+                <div class="pl-4"><span class="code-decorator">@monitor</span>(<span class="code-string">"telegram_groups"</span>)</div>
+                <div class="pl-4"><span class="code-keyword">async def</span> <span class="code-func">watch_group</span>(<span class="code-var">self</span>, group_id):</div>
+                <div class="pl-8"><span class="code-keyword">async with</span> <span class="code-var">self</span>.sessions.<span class="code-func">load</span>(group_id) <span class="code-keyword">as</span> ctx:</div>
+                <div class="pl-12"><span class="code-keyword">async for</span> msg <span class="code-keyword">in</span> ctx.<span class="code-func">stream_messages</span>():</div>
+                <div class="pl-16"><span class="code-keyword">if</span> msg.<span class="code-func">matches</span>(<span class="code-var">self</span>.triggers):</div>
+                <div class="pl-20"><span class="code-keyword">await</span> <span class="code-var">self</span>.dispatcher.<span class="code-func">fire</span>(msg)</div>
+                <div class="pl-20">desktop.<span class="code-func">notify</span>(msg.summary)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-window mb-8">
+        <div class="terminal-bar flex items-center">
+          <div class="terminal-dot bg-red-terminal"></div>
+          <div class="terminal-dot bg-yellow-terminal ml-1.5"></div>
+          <div class="terminal-dot bg-green-terminal ml-1.5"></div>
+          <span class="font-mono text-[11px] text-neutral-500 ml-3">search_engine.py</span>
+          <button data-project="search" class="run-script-btn ml-auto font-mono text-[10px] bg-charcoal border border-charcoal-300 text-neutral-400 px-2 py-0.5 rounded hover:border-lime hover:text-lime transition-all flex items-center gap-1.5">
+            ./run
+          </button>
+        </div>
+        <div class="p-5 md:p-7">
+          <div class="flex flex-col lg:flex-row gap-6 lg:gap-10">
+            <div class="flex-1">
+              <div class="font-mono text-xs text-lime/70 mb-3 tracking-wider">PROJECT_B :: CONFIG_ENGINE</div>
+              <h3 class="text-lg md:text-xl font-600 text-neutral-200 mb-3 tracking-tight">Dynamic Search Configuration Engine</h3>
+              <p class="text-sm text-neutral-500 leading-relaxed mb-5">
+                Eliminated static scripts. Built a FastAPI management system where search parameters, proxy rotations, and extraction rules are updated via REST API and stored in persistent JSON/JSONL formats — zero redeployments needed.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">FastAPI</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">JSONL Storage</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">REST API</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Dynamic Config</span>
+              </div>
+            </div>
+            <div class="flex-1 lg:max-w-md">
+              <div class="bg-charcoal rounded-md p-4 md:p-5 font-mono text-[11px] leading-5 overflow-x-auto">
+                <div><span class="code-comment"># API-driven configuration</span></div>
+                <div><span class="code-decorator">@app</span>.<span class="code-func">put</span>(<span class="code-string">"/config/{task_id}"</span>)</div>
+                <div><span class="code-keyword">async def</span> <span class="code-func">update_search</span>(task_id, payload):</div>
+                <div class="pl-4">config = SearchConfig(<span class="code-operator">**</span>payload)</div>
+                <div class="pl-4"><span class="code-keyword">await</span> store.<span class="code-func">write_jsonl</span>(</div>
+                <div class="pl-8"><span class="code-string">f"tasks/{task_id}.jsonl"</span>,</div>
+                <div class="pl-8">config.<span class="code-func">to_dict</span>(),</div>
+                <div class="pl-8">append=<span class="code-const">True</span></div>
+                <div class="pl-4">)</div>
+                <div class="pl-4"><span class="code-keyword">await</span> orchestrator.<span class="code-func">reload</span>(task_id)</div>
+                <div class="pl-4"><span class="code-keyword">return</span> {<span class="code-string">"status"</span>: <span class="code-string">"hot_reloaded"</span>}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-bar flex items-center">
+          <div class="terminal-dot bg-red-terminal"></div>
+          <div class="terminal-dot bg-yellow-terminal ml-1.5"></div>
+          <div class="terminal-dot bg-green-terminal ml-1.5"></div>
+          <span class="font-mono text-[11px] text-neutral-500 ml-3">stealth_scraper.py</span>
+          <button data-project="stealth" class="run-script-btn ml-auto font-mono text-[10px] bg-charcoal border border-charcoal-300 text-neutral-400 px-2 py-0.5 rounded hover:border-lime hover:text-lime transition-all flex items-center gap-1.5">
+            ./run
+          </button>
+        </div>
+        <div class="p-5 md:p-7">
+          <div class="flex flex-col lg:flex-row gap-6 lg:gap-10">
+            <div class="flex-1">
+              <div class="font-mono text-xs text-lime/70 mb-3 tracking-wider">PROJECT_C :: STEALTH_SCRAPER</div>
+              <h3 class="text-lg md:text-xl font-600 text-neutral-200 mb-3 tracking-tight">The Stealth Scraper</h3>
+              <p class="text-sm text-neutral-500 leading-relaxed mb-5">
+                A data extraction tool that simulates human mouse movements with Bézier curves, introduces automated typo-correction patterns, and randomizes scroll behavior — remaining completely undetected by enterprise-grade anti-bot platforms.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Playwright</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Bézier Curves</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Fingerprint Spoof</span>
+                <span class="font-mono text-[10px] text-neutral-500 border border-charcoal-200 px-2.5 py-1 rounded-sm">Anti-Detect</span>
+              </div>
+            </div>
+            <div class="flex-1 lg:max-w-md">
+              <div class="bg-charcoal rounded-md p-4 md:p-5 font-mono text-[11px] leading-5 overflow-x-auto">
+                <div><span class="code-keyword">async def</span> <span class="code-func">human_click</span>(page, selector):</div>
+                <div class="pl-4">elem = <span class="code-keyword">await</span> page.<span class="code-func">query_selector</span>(selector)</div>
+                <div class="pl-4">box = <span class="code-keyword">await</span> elem.<span class="code-func">bounding_box</span>()</div>
+                <div class="pl-4">target = <span class="code-func">random_offset</span>(box, <span class="code-number">12</span>)</div>
+                <div class="pl-4"></div>
+                <div class="pl-4"><span class="code-comment"># Bézier-curve mouse movement</span></div>
+                <div class="pl-4">path = <span class="code-func">bezier_path</span>(</div>
+                <div class="pl-8">start=mouse.pos,</div>
+                <div class="pl-8">end=target,</div>
+                <div class="pl-8">control=<span class="code-func">random_control_point</span>()</div>
+                <div class="pl-4">)</div>
+                <div class="pl-4"><span class="code-keyword">await</span> mouse.<span class="code-func">trace</span>(path, speed=<span class="code-string">"varied"</span>)</div>
+                <div class="pl-4"><span class="code-keyword">await</span> mouse.<span class="code-func">click</span>()</div>
+                <div class="pl-4"><span class="code-keyword">await</span> <span class="code-func">maybe_typo_correct</span>(page)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="relative py-24 md:py-32">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-charcoal-200/50 to-transparent"></div>
+
+    <div class="max-w-6xl mx-auto px-5 md:px-8">
+      <div class="mb-16 md:mb-20">
+        <div class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-px bg-lime glow-line"></div>
+          <span class="font-mono text-xs text-lime tracking-widest uppercase">// Arsenal</span>
+        </div>
+        <h2 class="text-3xl md:text-5xl font-700 tracking-tight text-neutral-200 leading-tight">
+          Tech Stack<br><span class="text-neutral-500">& Methodologies</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div>
+          <div class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+            <iconify-icon icon="lucide:file-code" class="text-xs text-lime/50"></iconify-icon>
+            Languages
+          </div>
+          <div class="space-y-2.5">
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">Python</span>
+              <span class="font-mono text-[10px] text-lime tracking-wider">EXPERT</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">SQL</span>
+              <span class="font-mono text-[10px] text-neutral-600 tracking-wider">ADVANCED</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">JavaScript</span>
+              <span class="font-mono text-[10px] text-neutral-600 tracking-wider">ADVANCED</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+            <iconify-icon icon="lucide:layers" class="text-xs text-lime/50"></iconify-icon>
+            Frameworks
+          </div>
+          <div class="space-y-2.5">
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">FastAPI</span>
+              <span class="font-mono text-[10px] text-lime tracking-wider">EXPERT</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">Playwright</span>
+              <span class="font-mono text-[10px] text-lime tracking-wider">EXPERT</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">Selenium</span>
+              <span class="font-mono text-[10px] text-neutral-600 tracking-wider">ADVANCED</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+            <iconify-icon icon="lucide:database" class="text-xs text-lime/50"></iconify-icon>
+            Storage / Logs
+          </div>
+          <div class="space-y-2.5">
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">JSONL</span>
+              <span class="font-mono text-[10px] text-lime tracking-wider">PRIMARY</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">PostgreSQL</span>
+              <span class="font-mono text-[10px] text-neutral-600 tracking-wider">ADVANCED</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3 flex items-center justify-between">
+              <span class="font-mono text-sm text-neutral-300">Redis</span>
+              <span class="font-mono text-[10px] text-neutral-600 tracking-wider">ADVANCED</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest mb-4 flex items-center gap-2">
+            <iconify-icon icon="lucide:brain-circuit" class="text-xs text-lime/50"></iconify-icon>
+            Methodologies
+          </div>
+          <div class="space-y-2.5">
+            <div class="tech-badge rounded-md px-4 py-3">
+              <span class="font-mono text-sm text-neutral-300">Human-Simulation Automation</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3">
+              <span class="font-mono text-sm text-neutral-300">Web Scraping</span>
+            </div>
+            <div class="tech-badge rounded-md px-4 py-3">
+              <span class="font-mono text-sm text-neutral-300">Stealth Patching</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="terminal-window mt-14">
+        <div class="terminal-bar flex items-center">
+          <div class="terminal-dot bg-red-terminal"></div>
+          <div class="terminal-dot bg-yellow-terminal ml-1.5"></div>
+          <div class="terminal-dot bg-green-terminal ml-1.5"></div>
+          <span class="font-mono text-[11px] text-neutral-500 ml-3">system_architecture.txt</span>
+        </div>
+        <div class="p-5 md:p-7 font-mono text-[11px] text-neutral-400 leading-6 overflow-x-auto">
+          <div class="text-neutral-600">┌─────────────────────────────────────────────────────────────────────────┐</div>
+          <div>│  <span class="text-lime">[ TRIGGER LAYER ]</span>    Cron Jobs → Webhook Events → API Calls           │</div>
+          <div class="text-neutral-600">├─────────────────────────────────────────────────────────────────────────┤</div>
+          <div>│  <span class="text-cyan">[ ORCHESTRATION ]</span>   FastAPI Router → Task Queue (Redis) → Workers    │</div>
+          <div class="text-neutral-600">├─────────────────────────────────────────────────────────────────────────┤</div>
+          <div>│  <span class="text-lime">[ STEALTH LAYER ]</span>    Fingerprint Engine → JS Patcher → Human Simulator  │</div>
+          <div class="text-neutral-600">├─────────────────────────────────────────────────────────────────────────┤</div>
+          <div>│  <span class="text-cyan">[ EXTRACTION ]</span>      Playwright Browser Pool → DOM Parser → Validator   │</div>
+          <div class="text-neutral-600">├─────────────────────────────────────────────────────────────────────────┤</div>
+          <div>│  <span class="text-lime">[ PERSISTENCE ]</span>     JSONL Writer → PostgreSQL → Session Store           │</div>
+          <div class="text-neutral-600">├─────────────────────────────────────────────────────────────────────────┤</div>
+          <div>│  <span class="text-cyan">[ OUTPUT ]</span>          Webhook Dispatch → Desktop Notify → Dashboard API  │</div>
+          <div class="text-neutral-600">└─────────────────────────────────────────────────────────────────────────┘</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="relative py-24 md:py-32">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-charcoal-200/50 to-transparent"></div>
+
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-lime/5 rounded-full blur-[120px]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 md:px-8">
+      <div class="max-w-2xl mx-auto text-center mb-16">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <div class="w-12 h-px bg-lime glow-line"></div>
+          <iconify-icon icon="lucide:quote" class="text-lime/40 text-lg"></iconify-icon>
+          <div class="w-12 h-px bg-lime glow-line"></div>
+        </div>
+        <blockquote class="text-2xl md:text-3xl lg:text-4xl font-600 text-neutral-200 tracking-tight leading-tight mb-6">
+          When standard scrapers fail and basic automation gets blocked—
+          <span class="text-lime glow-text">I build the solution.</span>
+        </blockquote>
+        <p class="text-sm text-neutral-500 leading-relaxed">
+          Ready to discuss your next backend challenge? Let's start with a free technical audit of your current systems.
+        </p>
+      </div>
+
+      <div class="max-w-lg mx-auto">
+        <form id="contactForm" class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest block mb-2">Name</label>
+              <input type="text" required placeholder="John Doe"
+                class="w-full bg-charcoal-50 border border-charcoal-200 rounded-sm px-4 py-3 font-mono text-sm text-neutral-300 placeholder-neutral-700 focus:outline-none focus:border-lime/50 transition-colors">
+            </div>
+            <div>
+              <label class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest block mb-2">Email</label>
+              <input type="email" required placeholder="john@company.com"
+                class="w-full bg-charcoal-50 border border-charcoal-200 rounded-sm px-4 py-3 font-mono text-sm text-neutral-300 placeholder-neutral-700 focus:outline-none focus:border-lime/50 transition-colors">
+            </div>
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest block mb-2">Project Type</label>
+            <select required
+              class="w-full bg-charcoal-50 border border-charcoal-200 rounded-sm px-4 py-3 font-mono text-sm text-neutral-500 focus:outline-none focus:border-lime/50 transition-colors appearance-none cursor-pointer">
+              <option value="" disabled selected>Select a system type...</option>
+              <option value="stealth">Stealth Web Intelligence</option>
+              <option value="backend">Scalable Backend Architecture</option>
+              <option value="extraction">Precision Data Extraction</option>
+              <option value="audit">Technical Audit (Free)</option>
+              <option value="other">Other / Custom</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-mono text-[10px] text-neutral-600 uppercase tracking-widest block mb-2">Brief Description</label>
+            <textarea required rows="4" placeholder="Describe your current system, challenges, and what you need built..."
+              class="w-full bg-charcoal-50 border border-charcoal-200 rounded-sm px-4 py-3 font-mono text-sm text-neutral-300 placeholder-neutral-700 focus:outline-none focus:border-lime/50 transition-colors resize-none"></textarea>
+          </div>
+          <button type="submit" class="cta-primary w-full font-mono text-xs tracking-wider uppercase px-7 py-3.5 rounded-sm flex items-center justify-center gap-2.5">
+            <iconify-icon icon="lucide:send" class="text-sm"></iconify-icon>
+            Dispatch Request
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-24 pt-8 border-t border-charcoal-200/50">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-7 h-7 border border-charcoal-300 flex items-center justify-center rounded-sm">
+              <iconify-icon icon="lucide:terminal" class="text-lime text-xs"></iconify-icon>
+            </div>
+            <span class="font-mono text-xs text-neutral-600">INVISIBLE.ARCH</span>
+          </div>
+          <div class="flex items-center gap-6">
+            <a href="#" class="text-neutral-600 hover:text-lime transition-colors" aria-label="GitHub">
+              <iconify-icon icon="lucide:github" width="18"></iconify-icon>
+            </a>
+            <a href="#" class="text-neutral-600 hover:text-lime transition-colors" aria-label="LinkedIn">
+              <iconify-icon icon="lucide:linkedin" width="18"></iconify-icon>
+            </a>
+            <a href="#" class="text-neutral-600 hover:text-lime transition-colors" aria-label="Email">
+              <iconify-icon icon="lucide:mail" width="18"></iconify-icon>
+            </a>
+            <a href="#" class="text-neutral-600 hover:text-lime transition-colors" aria-label="Telegram">
+              <iconify-icon icon="lucide:send" width="18"></iconify-icon>
+            </a>
+          </div>
+          <div class="font-mono text-[10px] text-neutral-700 tracking-wider">
+            &copy; 2026 — ENGINEERED WITH PRECISION
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Mobile Menu Infrastructure
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+    closeMenu.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // Toast Notification Matrix Engine
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.innerHTML = `<span class="text-neutral-500">></span> ${message}`;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+
+    // 1. Matrix Binary Digital Noise Canvas Stream
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      const parent = canvas.parentElement;
+      canvas.width = parent.offsetWidth;
+      canvas.height = parent.offsetHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+
+    const fontSize = 11;
+    const columns = Math.floor(window.innerWidth / 20) + 5;
+    const drops = Array(columns).fill(1);
+
+    function drawMatrixStream() {
+      ctx.fillStyle = 'rgba(18, 18, 18, 0.06)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      
+      ctx.fillStyle = '#BFFF00';
+      ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+      
+      for (let i = 0; i < drops.length; i++) {
+        const text = Math.random() > 0.5 ? "1" : "0";
+        const x = i * 20;
+        const y = drops[i] * fontSize;
+        
+        ctx.fillText(text, x, y);
+        
+        if (y > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrixStream, 40);
+
+    // 2. Proximity Mouse Radial Spotlight Border Glow Configuration
+    document.querySelectorAll('.pillar-card, .terminal-window').forEach(card => {
+      card.classList.add('glow-card');
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+      });
+    });
+
+    // 3. Dynamic Automated Typewriter Header Execution Loops
+    const typewriterText = "Stealth Automation.";
+    const typewriterTarget = document.getElementById('typewriterTarget');
+    let typewriterIdx = 0;
+
+    function executeTypewriter() {
+      if (typewriterIdx < typewriterText.length) {
+        typewriterTarget.textContent += typewriterText.charAt(typewriterIdx);
+        typewriterIdx++;
+        setTimeout(executeTypewriter, 100);
+      } else {
+        typewriterTarget.classList.remove('typing-cursor');
+      }
+    }
+    // Fire dynamic typing strings slightly after initial animations settle down
+    setTimeout(executeTypewriter, 800);
+
+    // 4. Simulated Project Code Live Runtime Compilation Execution Engine
+    const dummyLogs = {
+      social: [
+        "[INIT] Opening isolated persistent headless browser instantiations...",
+        "[CONN] Initializing secure telemetry secure-websockets connection to target arrays.",
+        "[STATUS] Intercepting Telegram layer streams. Key-token validation active.",
+        "[OK] System monitoring target channels. Detections payload: 0 / Latency: 42ms"
+      ],
+      search: [
+        "[ORCHESTRATOR] Initializing API hot-reload dynamic configurations parsing...",
+        "[STORAGE] Committing parameters configurations schemas down into local tasks/ jsonl files database.",
+        "[RELOAD] Routing signals dispatching out towards live target worker nodes.",
+        "[SUCCESS] Extraction engine pipelines dynamically structured. Redeployments bypassed."
+      ],
+      stealth: [
+        "[ENGINE] Initializing human canvas injection bypass patches...",
+        "[ALGORITHM] Compiling non-linear dynamic Bezier curves trajectories vectors.",
+        "[HUMAN-SIM] Typing mechanics delays randomness: dynamic intervals window set (45ms - 210ms).",
+        "[STATUS] Bypassing target security shield checking arrays. Detection risk matrix score: 0.00%"
+      ]
+    };
+
+    document.querySelectorAll('.run-script-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const projectKey = this.getAttribute('data-project');
+        const targetTerminalWindow = this.closest('.terminal-window').querySelector('.p-5, .p-7');
+        
+        // Guard configuration to keep multiple terminal processing engines clean
+        if (!targetTerminalWindow || targetTerminalWindow.querySelector('.terminal-output-panel')) return;
+
+        this.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin"></iconify-icon> RUNNING';
+        this.style.color = '#BFFF00';
+
+        const panel = document.createElement('div');
+        panel.className = 'terminal-output-panel';
+        targetTerminalWindow.appendChild(panel);
+
+        let logLineIdx = 0;
+        function printNextLog() {
+          if (logLineIdx < dummyLogs[projectKey].length) {
+            const line = document.createElement('div');
+            line.innerHTML = `<span class="text-lime font-bold">✔</span> ${dummyLogs[projectKey][logLineIdx]}`;
+            panel.appendChild(line);
+            logLineIdx++;
+            setTimeout(printNextLog, 400);
+          } else {
+            btn.innerHTML = './run';
+            btn.style.color = '';
+            showToast(`Process ${projectKey}_intel.sh finished execution loops successfully.`);
+          }
+        }
+        setTimeout(printNextLog, 200);
+      });
+    });
+
+    // Contact Submission Packet Handling Architecture
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = this.querySelector('button[type="submit"]');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="text-sm animate-spin"></iconify-icon> TRANSMITTING...';
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+
+      setTimeout(() => {
+        btn.innerHTML = '<iconify-icon icon="lucide:check" class="text-sm"></iconify-icon> TRANSMITTED';
+        btn.style.background = '#27C93F';
+        btn.style.color = '#fff';
+        showToast('Payload transmission success. Connection accepted on 24h verification window.');
+        this.reset();
+
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.disabled = false;
+          btn.style.opacity = '1';
+          btn.style.background = '#BFFF00';
+          btn.style.color = '#121212';
+        }, 2500);
+      }, 1500);
+    });
+
+    // Scroll Reveal IntersectionObserver Viewport Transitions Engine
+    const observerOptions = {
+      threshold: 0.05,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Bind custom layout reveal properties safely on element layers
+    document.querySelectorAll('.pillar-card, .terminal-window, .tech-badge').forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(25px)';
+      el.style.transition = 'opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)';
+      el.style.transitionDelay = `${i * 0.04}s`;
+      observer.observe(el);
+    });
+
+    // Navbar context rendering bounds adjustments on viewport translation
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 100) {
+        nav.style.borderBottomColor = 'rgba(42,42,42,0.8)';
+      } else {
+        nav.style.borderBottomColor = 'rgba(42,42,42,0.3)';
+      }
+    }, { passive: true });
+
+    // Precise performance calculation monitoring adjustments for large layout displays
+    const heroStats = document.querySelector('.animate-in.delay-400');
+    if (heroStats && window.innerWidth > 768) {
+      window.addEventListener('scroll', () => {
+        const scrollY = window.pageYOffset;
+        if (scrollY < window.innerHeight) {
+          heroStats.style.transform = `translateY(${scrollY * 0.08}px)`;
+          heroStats.style.opacity = 1 - (scrollY / (window.innerHeight * 0.8));
+        }
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
